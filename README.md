@@ -109,6 +109,8 @@ Agregar un chequeo nuevo = un módulo con `NAME`, `TITLE`, `DEFAULTS` y `run(ctx
 
 ## Ejemplo de salida (datos inventados)
 
+Ilustrativo. La salida real de la demo offline con `moto` está en [`examples/sample-report.md`](examples/sample-report.md) (`python examples/demo_moto.py`).
+
 ```markdown
 ---
 tipo: reporte

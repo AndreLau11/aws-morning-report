@@ -171,7 +171,7 @@ def test_stub_acm_fallido_y_en_uso_es_rojo_y_pendiente_es_amarillo():
 def test_stub_iam_por_vencer_sin_uso_es_amarillo():
     clients, _ = _empty_clients(
         iam=[("list_server_certificates", {"ServerCertificateMetadataList": [{
-            "Path": "/", "ServerCertificateName": "legacy-cert", "ServerCertificateId": "ASCAEXAMPLE",
+            "Path": "/", "ServerCertificateName": "legacy-cert", "ServerCertificateId": "ASCAEXAMPLE00000001",
             "Arn": make_arn("iam", "server-certificate/legacy-cert", region=""),
             "Expiration": real_now() + timedelta(days=5),
         }]})]

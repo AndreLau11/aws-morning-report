@@ -11,8 +11,9 @@ from aws_morning_report.runner import run_env
 from helpers import moto_ctx
 
 PACKAGE = Path(__file__).resolve().parent.parent / "aws_morning_report"
+# (?<!socket) evita el falso positivo de socket.create_connection en el handshake TLS
 WRITE_CALL = re.compile(
-    r"\.(create|delete|put|update|modify|terminate|start|stop|attach|detach|register|deregister|"
+    r"(?<!socket)\.(create|delete|put|update|modify|terminate|start|stop|attach|detach|register|deregister|"
     r"set|send|publish|invoke|reboot|revoke|authorize|tag|untag|enable|disable)_\w+\("
 )
 
