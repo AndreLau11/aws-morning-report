@@ -1,0 +1,61 @@
+# Copia este archivo a config.yaml (esta en .gitignore) y ajusta perfiles y umbrales.
+# Todo es solo lectura: el reporte nunca crea, cambia ni borra nada en AWS.
+
+workers: 4            # entornos en paralelo
+
+report:
+  max_findings: 10    # lineas de detalle por chequeo en el Markdown (el JSON trae todas)
+
+# Valores por defecto para todos los entornos. Cada entorno puede sobrescribirlos.
+defaults:
+  region: us-east-1
+  checks: [asg, alarms, backup, certs]
+
+  asg:
+    include: ["*"]            # patrones glob sobre el nombre del ASG
+    exclude: []
+    check_target_health: true # mira tambien los target groups del ASG
+
+  alarms:
+    # Si defines `ignore`, reemplaza la lista por defecto (alarmas de Target Tracking de scale-in).
+    ignore:
+      - "TargetTracking-*-AlarmLow-*"
+      - "TargetTracking-*-ProvisionedCapacityHigh*"
+      - "TargetTracking-*-ProvisionedCapacityLow*"
+    critical: []              # alarmas que, si estan en ALARM, se reportan en rojo (glob)
+
+  backup:
+    max_age_hours: 26         # ultimo respaldo mas viejo => amarillo
+    critical_age_hours: 72    # ultimo respaldo mas viejo => rojo
+    failed_jobs_hours: 24     # ventana para buscar jobs fallidos
+    resource_types: []        # p. ej. [EC2, RDS, DynamoDB]; vacio = todos
+
+  certs:
+    warn_days: 30             # vence en menos de N dias => amarillo
+    critical_days: 7          # vence en <= N dias y esta en uso => rojo
+    listeners: true           # leer listeners HTTPS/TLS para saber que certificados estan en uso
+    iam: true                 # incluir IAM server certificates
+    tls_hosts: []             # handshake TLS de solo lectura, p. ej. ["www.example.com"]
+
+environments:
+  prod-east:
+    profile: example-prod     # perfil de ~/.aws/config (por ejemplo, uno de SSO)
+    region: us-east-1
+    asg:
+      include: ["web-*", "worker-*"]
+    alarms:
+      critical: ["orders-*-dlq-*"]
+    certs:
+      tls_hosts: ["www.example.com"]
+
+  prod-west:
+    profile: example-prod-west
+    region: us-west-2
+    extra_regions: [us-east-1]   # tambien revisa alarmas, backups y certificados de otras regiones
+    backup:
+      max_age_hours: 30
+
+  staging:
+    profile: example-staging
+    region: us-east-1
+    checks: [asg, alarms]        # solo estos chequeos
