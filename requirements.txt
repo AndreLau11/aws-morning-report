@@ -1,0 +1,3 @@
+# Instalacion rapida: pip install -r requirements.txt
+# (equivale a: pip install -e ".[dev]"; las versiones minimas estan en pyproject.toml)
+-e .[dev]

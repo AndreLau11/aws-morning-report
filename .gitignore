@@ -1,0 +1,30 @@
+# Configuracion real (puede traer nombres de perfiles y cuentas)
+config.yaml
+config.local.yaml
+
+# Entorno y caches de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Salidas generadas y logs (la muestra versionada es examples/sample-report.md)
+*.log
+out/
+salida/
+reporte-*.md
+reporte-*.json
+report-*.md
+report-*.json
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
